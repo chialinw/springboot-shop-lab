@@ -1,6 +1,6 @@
 # Shop — Setup Instructions
 
-A Maven / Spring Boot application (main class: `example.ShopApplication`).
+A Maven / Spring Boot application (main class: `lab.ShopApplication`).
 Please set it up and verify it runs before the session.
 
 ## Prerequisites
@@ -21,14 +21,14 @@ Please set it up and verify it runs before the session.
   and select this folder. Confirm the Java runtime is JDK 17+.
 
 If the IDE reports "Could not find or load main class
-example.ShopApplication", the project was not imported as a Maven project or
+lab.ShopApplication", the project was not imported as a Maven project or
 dependencies have not finished downloading. Re-import as above, check the
 Problems/Errors view, then clean and rebuild.
 
 ## Restrict max memory
 
 The application must be run with a capped heap. Add this VM argument to the
-run configuration for `example.ShopApplication`:
+run configuration for `lab.ShopApplication`:
 
 ```
 -Xmx128m
@@ -44,7 +44,7 @@ run configuration for `example.ShopApplication`:
 
 ## Run and verify
 
-Start `example.ShopApplication`. The app listens on port 8080 (if you see
+Start `lab.ShopApplication`. The app listens on port 8080 (if you see
 "Port 8080 was already in use", stop the previous run first).
 
 Verify it is running by opening:
@@ -75,7 +75,7 @@ You may use AI assistance (for example, Copilot) only when the interviewer tells
 
 ## URL Rewrite Controller
 
-Implement the URL rewrite rules in `example.rewrite.RewriteController`,
+Implement the URL rewrite rules in `lab.rewrite.RewriteController`,
 which already maps `GET /legacy/**`.
 
 | Old URL | New URL | Status |
