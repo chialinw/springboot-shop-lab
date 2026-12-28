@@ -66,9 +66,9 @@ as disk space numbers will differ on your machine.
 
 You may use AI assistance (for example, Copilot) only when the interviewer tells you to.
 
-## URL Rewrite Controller
+## URL Rewrite Rule
 
-Implement the URL rewrite rules in `lab.rewrite.RewriteController`,
+URL rewrite rules in `lab.rewrite.RewriteController`,
 which already maps `GET /legacy/**`.
 
 | Old URL | New URL | Status |
