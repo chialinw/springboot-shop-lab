@@ -56,14 +56,7 @@ http://localhost:8080/actuator/health
 Expected result (HTTP 200):
 
 ```json
-{
-  "status": "UP",
-  "components": {
-    "db": { "status": "UP", "details": { "database": "H2", "validationQuery": "isValid()" } },
-    "diskSpace": { "status": "UP", "details": { "...": "..." } },
-    "ping": { "status": "UP" }
-  }
-}
+{"status":"UP"}
 ```
 
 The key check is `"status": "UP"` at the top level. Component details such
