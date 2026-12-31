@@ -9,7 +9,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.yaml.snakeyaml.Yaml;
 
+import java.io.InputStream;
 import java.util.Map;
+import java.util.Properties;
 
 @RestController
 @RequestMapping("/api/supplier")
@@ -29,7 +31,26 @@ public class SupplierConfigController {
 
     @GetMapping("/config/version")
     public Map<String, Object> configLibraryVersion() {
+        return Map.of("yamlLibraryVersion", yamlLibraryVersion());
+    }
+
+    private String yamlLibraryVersion() {
         String version = Yaml.class.getPackage().getImplementationVersion();
-        return Map.of("yamlLibraryVersion", version != null ? version : "unknown");
+        if (version != null) {
+            return version;
+        }
+        // Some launch setups (e.g. Eclipse) don't expose the jar manifest,
+        // so fall back to the pom.properties inside the snakeyaml jar.
+        try (InputStream in = Yaml.class.getResourceAsStream(
+                "/META-INF/maven/org.yaml/snakeyaml/pom.properties")) {
+            if (in != null) {
+                Properties props = new Properties();
+                props.load(in);
+                return props.getProperty("version", "unknown");
+            }
+        } catch (Exception ignored) {
+            // fall through to unknown
+        }
+        return "unknown";
     }
 }
