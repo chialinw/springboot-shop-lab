@@ -4,7 +4,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
@@ -21,9 +20,6 @@ public class OrderService {
         orders.put(1003L, new Order(1003L, 2L, "USB-C Monitor", 149.99, "48 Pine Avenue"));
     }
 
-    public Optional<Order> findById(long orderId) {
-        return Optional.ofNullable(orders.get(orderId));
-    }
 
     public List<Order> findByOwner(long ownerId) {
         return orders.values().stream()
