@@ -28,7 +28,7 @@ public class OrderController {
     @GetMapping("/by-user")
     public List<OrderService.Order> ordersByUser(
             @RequestHeader("X-User-Id") long loggedInUserId,
-            @RequestParam long userId) {
+            @RequestParam("userId") long userId) {
         return orderService.findByOwner(userId);
     }
 

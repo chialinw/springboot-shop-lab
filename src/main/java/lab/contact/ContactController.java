@@ -22,7 +22,7 @@ public class ContactController {
     }
 
     @GetMapping("/{userId}/phone-numbers")
-    public ResponseEntity<List<String>> getPhoneNumbers(@PathVariable long userId) {
+    public ResponseEntity<List<String>> getPhoneNumbers(@PathVariable("userId") long userId) {
         List<String> phoneNumbers = contactService.getPhoneNumbers(userId);
         if (phoneNumbers.isEmpty()) {
             return ResponseEntity.notFound().build();

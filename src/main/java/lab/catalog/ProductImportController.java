@@ -68,8 +68,8 @@ public class ProductImportController {
      */
     @GetMapping("/import/sample/large")
     public Map<String, Object> importLargeSample(
-            @RequestParam(defaultValue = "2000000") int rows,
-            @RequestParam(defaultValue = "false") boolean force) throws IOException {
+            @RequestParam(name = "rows", defaultValue = "2000000") int rows,
+            @RequestParam(name = "force", defaultValue = "false") boolean force) throws IOException {
         long maxHeapMb = Runtime.getRuntime().maxMemory() / (1024 * 1024);
         boolean memoryLimitSet = maxHeapMb <= MAX_HEAP_MB_FOR_SAMPLE;
 
@@ -136,7 +136,7 @@ public class ProductImportController {
 
     /** Generates a catalog of the given size and imports it, reporting heap usage. */
     @GetMapping("/import/demo")
-    public Map<String, Object> demo(@RequestParam(defaultValue = "1000000") int rows) throws IOException {
+    public Map<String, Object> demo(@RequestParam(name = "rows", defaultValue = "1000000") int rows) throws IOException {
         long heapBefore = usedHeapBytes();
         int imported = importService.importProducts(new GeneratedCatalogStream(rows));
         long heapAfter = usedHeapBytes();

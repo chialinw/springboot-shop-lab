@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class SearchController {
 
     @GetMapping(value = "/search", produces = MediaType.TEXT_HTML_VALUE)
-    public String search(@RequestParam(defaultValue = "") String q) {
+    public String search(@RequestParam(name = "q", defaultValue = "") String q) {
         return """
                 <!DOCTYPE html>
                 <html>

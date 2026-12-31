@@ -41,7 +41,7 @@ public class InventoryController {
     }
 
     @PostMapping("/reset")
-    public Map<String, Object> reset(@RequestParam(defaultValue = "10") int stock) {
+    public Map<String, Object> reset(@RequestParam(name = "stock", defaultValue = "10") int stock) {
         inventoryService.reset(stock);
         return Map.of("stock", inventoryService.getStock());
     }
